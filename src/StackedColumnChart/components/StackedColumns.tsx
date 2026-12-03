@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { StyleSheet, Text, View } from 'react-native';
-import type { TextStyle, ViewStyle } from 'react-native';
+import type { TextStyle } from 'react-native';
 
 import { ColumnTextAnchor } from '../../BarChart/ColumnTextAnchor';
 import { axisTickAnchor } from '../../BarChart/utils/columnAxis';
@@ -13,12 +13,15 @@ import { groupValue } from '../../GroupedColumnChart/utils/groupedScale';
 import { StripedFill } from '../../StackedBar/StripedFill';
 import { stackedTotal } from '../utils/stackedScale';
 
+const LABEL_LINE_HEIGHT = 18;
+
 const styles = StyleSheet.create({
   column: { flex: 1, flexDirection: 'column-reverse', minWidth: MIN_BAR_WIDTH },
-  edgeLabel: { flexShrink: 0 },
-  label: { fontSize: GROUPED_FONT_SIZE },
+  edgeCell: { position: 'static' },
+  edgeLabel: { position: 'absolute', top: 0 },
+  label: { fontSize: GROUPED_FONT_SIZE, lineHeight: LABEL_LINE_HEIGHT },
   labelCell: { flex: 1, minWidth: 0 },
-  labels: { flexDirection: 'row', gap: GROUPS_GAP },
+  labels: { flexDirection: 'row', gap: GROUPS_GAP, minHeight: LABEL_LINE_HEIGHT, position: 'relative' },
   outlined: { borderWidth: OUTLINE_WIDTH },
   plot: { alignItems: 'flex-end', flexDirection: 'row', gap: GROUPS_GAP, height: GROUP_PLOT_HEIGHT },
   segment: { overflow: 'hidden' },
@@ -32,10 +35,10 @@ export interface StackedColumnsProps {
   testID: string;
 }
 
-const CELL_ALIGN: Record<ColumnTextAnchor, ViewStyle['alignItems']> = {
-  [ColumnTextAnchor.Start]: 'flex-start',
-  [ColumnTextAnchor.Center]: 'stretch',
-  [ColumnTextAnchor.End]: 'flex-end',
+const EDGE_PIN: Record<ColumnTextAnchor, TextStyle | null> = {
+  [ColumnTextAnchor.Start]: { left: 0 },
+  [ColumnTextAnchor.Center]: null,
+  [ColumnTextAnchor.End]: { right: 0 },
 };
 
 const TEXT_ALIGN: Record<ColumnTextAnchor, TextStyle['textAlign']> = {
@@ -49,7 +52,7 @@ const percentOf = (value: number, whole: number): `${number}%` =>
 
 const paintOf = (one: ResolvedSeries): object => (one.style === SeriesStyle.Filled ? { backgroundColor: one.color } : [styles.outlined, { borderColor: one.color }]);
 
-/** One column per group with its series stacked bottom up (filled, outlined or hatched), with the group labels below; the first and last label take a box as wide as their text, anchored at the plot edge. */
+/** One column per group with its series stacked bottom up (filled, outlined or hatched), with the group labels below; the first and last label are pinned to the plot edge in the label row, so their box is as wide as their text. */
 export const StackedColumns = ({ groups, series, top, labelColor, testID }: StackedColumnsProps): React.ReactElement => (
   <View>
     <View role="list" style={styles.plot}>
@@ -74,11 +77,12 @@ export const StackedColumns = ({ groups, series, top, labelColor, testID }: Stac
     <View style={styles.labels}>
       {groups.map((group, index) => {
         const anchor = axisTickAnchor(index, groups.length);
+        const edge = anchor !== ColumnTextAnchor.Center;
         return (
-          <View key={group.key} style={[styles.labelCell, { alignItems: CELL_ALIGN[anchor] }]} testID={`${testID}-label-cell-${group.key}`}>
+          <View key={group.key} style={[styles.labelCell, edge ? styles.edgeCell : null]} testID={`${testID}-label-cell-${group.key}`}>
             <Text
               numberOfLines={1}
-              style={[styles.label, anchor === ColumnTextAnchor.Center ? null : styles.edgeLabel, { color: labelColor, textAlign: TEXT_ALIGN[anchor] }]}
+              style={[styles.label, edge ? [styles.edgeLabel, EDGE_PIN[anchor]] : null, { color: labelColor, textAlign: TEXT_ALIGN[anchor] }]}
               testID={`${testID}-label-${group.key}`}
             >
               {group.label}
