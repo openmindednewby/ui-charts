@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { useUi } from '@dloizides/ui-feedback';
 
+import { DonutCentre } from './components/DonutCentre';
 import { DonutLegend } from './components/DonutLegend';
 import { DonutRing } from './components/DonutRing';
 import { BODY_GAP, ROOT_MIN_WIDTH, ROW_FONT_SIZE, TITLE_FONT_SIZE, TITLE_GAP } from './constants';
@@ -17,6 +18,7 @@ import { toDonutSegments } from '../internal/segments';
 const styles = StyleSheet.create({
   body: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: BODY_GAP },
   empty: { fontSize: ROW_FONT_SIZE },
+  ring: { position: 'relative' },
   root: { flexBasis: ROOT_MIN_WIDTH, flexGrow: 1, gap: TITLE_GAP, minWidth: 0 },
   title: { fontSize: TITLE_FONT_SIZE, fontWeight: '600' },
 });
@@ -28,10 +30,12 @@ export interface DonutProps {
   formatValue?: DonutValueFormatter;
   palette?: readonly string[];
   hideLabel?: boolean;
+  centreValue?: string;
+  centreCaption?: string;
   testID?: string;
 }
 
-/** A donut chart with a legend table; slice colours default to the theme's categorical palette. */
+/** A donut chart with a legend table and an optional centre value; slice colours default to the theme's categorical palette. */
 export const Donut = ({
   segments,
   label,
@@ -39,6 +43,8 @@ export const Donut = ({
   formatValue = defaultFormatValue,
   palette,
   hideLabel = false,
+  centreValue,
+  centreCaption,
   testID = 'donut',
 }: DonutProps): React.ReactElement => {
   const { theme } = useUi();
@@ -60,7 +66,12 @@ export const Donut = ({
         </Text>
       ) : (
         <View aria-label={summary} role="figure" style={styles.body}>
-          <DonutRing colors={colors} segments={placed} trackColor={theme.colors.border} />
+          <View style={styles.ring}>
+            <DonutRing colors={colors} segments={placed} trackColor={theme.colors.border} />
+            {centreValue === undefined ? null : (
+              <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} testID={testID} value={centreValue} valueColor={theme.colors.text} />
+            )}
+          </View>
           <DonutLegend colors={colors} formatValue={formatValue} segments={placed} testID={testID} textColor={theme.colors.text} />
         </View>
       )}

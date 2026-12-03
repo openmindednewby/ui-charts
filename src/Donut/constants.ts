@@ -16,3 +16,6 @@ export const ROW_GAP = 8;
 export const ROW_PADDING = 4;
 export const TITLE_GAP = 12;
 export const PALETTE_SHADE = '500';
+export const CENTRE_INSET = RING_STROKE + 6;
+export const CENTRE_VALUE_FONT_SIZE = 28;
+export const CENTRE_CAPTION_FONT_SIZE = 12;
