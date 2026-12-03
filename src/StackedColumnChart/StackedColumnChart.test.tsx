@@ -72,6 +72,23 @@ describe('StackedColumnChart', () => {
     expect(texts).toEqual(['Pass 40', 'Review 10', 'Fail 10']);
   });
 
+  it('with day labels wider than their columns, gives the first and last label a box as wide as its text anchored at the plot edge', () => {
+    const days: ColumnGroup[] = ['11-04', '11-05', '12-03'].map((label) => ({ key: label, label, values: { pass: 1 } }));
+    const container = render(days);
+
+    const sizing = ['11-04', '11-05', '12-03'].map((key) => {
+      const text = byId(container, `s-label-${key}`);
+      const cell = byId(container, `s-label-cell-${key}`);
+      return [cell === null ? '' : getComputedStyle(cell).alignItems, text === null ? '' : getComputedStyle(text).flexShrink, text === null ? '' : getComputedStyle(text).textAlign];
+    });
+
+    expect(sizing).toEqual([
+      ['flex-start', '0', 'left'],
+      ['stretch', '', 'center'],
+      ['flex-end', '0', 'right'],
+    ]);
+  });
+
   it('with no groups, shows the empty text', () => {
     const container = render([]);
 

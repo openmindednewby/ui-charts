@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1
+
+- `StackedColumnChart` day axis: the first and last group label take a box as wide as their text, anchored at the plot left and right edge (reuses `axisTickAnchor`), so an edge label such as `11-04` no longer overflows its column-wide box (TEXT-FIT-1). Middle labels unchanged. Label cells and labels carry `<testID>-label-cell-<key>` / `<testID>-label-<key>` (MODC-1 stacked column edge labels).
+
 ## 1.13.0
 
 - New `StackedColumnChart` (molecule): one column per group with every series stacked bottom up, column height = its sum over the scale top (`max`, else the tallest sum), each segment sized by its share of the column; a missing value draws no segment. Same props as `GroupedColumnChart` (totals legend, optional table toggle). Helpers `stackedTotal`, `stackedMax`; part `StackedColumns` (MODC-DASH-CHARTS-1 "daily strips").
