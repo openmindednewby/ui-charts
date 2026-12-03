@@ -7,3 +7,5 @@ export * from './GroupedColumnChart';
 export { ChartTitle } from './internal/ChartTitle';
 export type { ChartTitleProps } from './internal/ChartTitle';
 export * from './ChartText';
+export * from './StackedColumnChart';
+export * from './StatusSeries';

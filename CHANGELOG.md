@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0
+
+- New `StackedColumnChart` (molecule): one column per group with every series stacked bottom up, column height = its sum over the scale top (`max`, else the tallest sum), each segment sized by its share of the column; a missing value draws no segment. Same props as `GroupedColumnChart` (totals legend, optional table toggle). Helpers `stackedTotal`, `stackedMax`; part `StackedColumns` (MODC-DASH-CHARTS-1 "daily strips").
+- `SeriesStyle.Hatched`: a striped segment and legend swatch (for a series that must not rely on colour alone).
+- `Donut` opt-in `centreValue` + `centreCaption`: a headline value and caption inside the ring; part `DonutCentre`. Without them nothing changes.
+- `statusSeriesColors(theme)`: positive / caution / negative series colours from the theme's success / warning / error scales (600, else 500, else '').
+
 ## 1.12.0
 
 - `ColumnChart` axis mode: opt-in `axis.topGap` (px of space above the first bar, the y-axis follows) and `axis.baselineOffset` (px the baseline sits above the x-label row). Without them nothing changes (MODC-1 "quota trend frame offsets").

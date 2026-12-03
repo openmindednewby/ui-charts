@@ -7,6 +7,8 @@ export type { InlineLegendProps } from './components/InlineLegend';
 export { LegendVariant } from './LegendVariant';
 export { DonutRing } from './components/DonutRing';
 export type { DonutRingProps } from './components/DonutRing';
+export { DonutCentre } from './components/DonutCentre';
+export type { DonutCentreProps } from './components/DonutCentre';
 export type { DonutDatum, DonutSegment, DonutValueFormatter } from '../internal/types';
 export { PaletteGroup } from './PaletteGroup';
 export { CATEGORICAL_STEPS } from './data/categoricalSteps';
