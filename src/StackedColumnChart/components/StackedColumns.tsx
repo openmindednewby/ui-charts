@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
   labelCell: { flex: 1, minWidth: 0 },
   labels: { flexDirection: 'row', gap: GROUPS_GAP, minHeight: LABEL_LINE_HEIGHT, position: 'relative' },
   outlined: { borderWidth: OUTLINE_WIDTH },
-  plot: { alignItems: 'flex-end', flexDirection: 'row', gap: GROUPS_GAP, height: GROUP_PLOT_HEIGHT },
+  plot: { alignItems: 'flex-end', flexDirection: 'row', gap: GROUPS_GAP },
   segment: { overflow: 'hidden' },
 });
 
@@ -32,6 +32,7 @@ export interface StackedColumnsProps {
   series: readonly ResolvedSeries[];
   top: number;
   labelColor: string;
+  plotHeight?: number;
   testID: string;
 }
 
@@ -53,9 +54,9 @@ const percentOf = (value: number, whole: number): `${number}%` =>
 const paintOf = (one: ResolvedSeries): object => (one.style === SeriesStyle.Filled ? { backgroundColor: one.color } : [styles.outlined, { borderColor: one.color }]);
 
 /** One column per group with its series stacked bottom up (filled, outlined or hatched), with the group labels below; the first and last label are pinned to the plot edge in the label row, so their box is as wide as their text. */
-export const StackedColumns = ({ groups, series, top, labelColor, testID }: StackedColumnsProps): React.ReactElement => (
+export const StackedColumns = ({ groups, series, top, labelColor, plotHeight = GROUP_PLOT_HEIGHT, testID }: StackedColumnsProps): React.ReactElement => (
   <View>
-    <View role="list" style={styles.plot}>
+    <View role="list" style={[styles.plot, { height: plotHeight }]}>
       {groups.map((group) => {
         const total = stackedTotal(group, series.map((one) => one.series));
         return (

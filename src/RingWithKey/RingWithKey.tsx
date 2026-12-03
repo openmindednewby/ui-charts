@@ -1,0 +1,90 @@
+import React, { useMemo } from 'react';
+
+import { StyleSheet, Text, View } from 'react-native';
+
+import { useUi } from '@dloizides/ui-feedback';
+
+import { DonutCentre } from '../Donut/components/DonutCentre';
+import { DonutRing } from '../Donut/components/DonutRing';
+import { RING_SIZE, SWATCH_RADIUS, SWATCH_SIZE } from '../Donut/constants';
+import { categoricalPalette } from '../Donut/utils/categoricalPalette';
+import type { CategoricalTheme } from '../Donut/utils/categoricalPalette';
+import { SeriesStyle } from '../GroupedColumnChart/SeriesStyle';
+import { defaultFormatValue, donutSummary, legendParts } from '../internal/labels';
+import { segmentColor } from '../internal/segmentColor';
+import { toDonutSegments } from '../internal/segments';
+import { SeriesSwatch } from '../internal/SeriesSwatch';
+import type { DonutSegment, DonutValueFormatter } from '../internal/types';
+import { KeyRow } from './components/KeyRow';
+import type { RingFact, RingKeyDatum } from './types';
+
+const COMPACT_RING_SIZE = 104;
+const GAP = 20;
+const COMPACT_GAP = 12;
+const EMPTY_FONT_SIZE = 13;
+
+const styles = StyleSheet.create({
+  compact: { columnGap: COMPACT_GAP },
+  dial: { alignSelf: 'center' },
+  empty: { fontSize: EMPTY_FONT_SIZE },
+  key: { flexBasis: 0, flexGrow: 1, minWidth: 0 },
+  root: { columnGap: GAP, flexDirection: 'row' },
+});
+
+export interface RingWithKeyProps {
+  segments: readonly RingKeyDatum[];
+  label: string;
+  emptyText: string;
+  centreValue: string;
+  centreCaption?: string;
+  facts?: readonly RingFact[];
+  formatValue?: DonutValueFormatter;
+  palette?: readonly string[];
+  compact?: boolean;
+  testID?: string;
+}
+
+/** A ring with its total inside and one key beside it, then optional fact rows; `compact` draws a smaller ring and one-line keys for a phone. */
+export const RingWithKey = ({
+  segments,
+  label,
+  emptyText,
+  centreValue,
+  centreCaption,
+  facts = [],
+  formatValue = defaultFormatValue,
+  palette,
+  compact = false,
+  testID = 'ring-with-key',
+}: RingWithKeyProps): React.ReactElement => {
+  const { theme } = useUi();
+  const placed = useMemo(() => toDonutSegments(segments), [segments]);
+  const fallback = palette ?? categoricalPalette(theme as CategoricalTheme);
+  const colorOf = (segment: DonutSegment<RingKeyDatum>): string => segmentColor(segment.datum, segment.index, fallback);
+  const size = compact ? COMPACT_RING_SIZE : RING_SIZE;
+  const isEmpty = placed.length === 0;
+  return (
+    <View style={[styles.root, compact ? styles.compact : null]} testID={testID}>
+      {isEmpty ? (
+        <Text style={[styles.empty, { color: theme.colors.textSecondary }]} testID={`${testID}-empty`}>{emptyText}</Text>
+      ) : (
+        <View aria-label={donutSummary(label, placed, formatValue)} role="figure" style={[styles.dial, { height: size, width: size }]}>
+          <DonutRing colors={placed.map(colorOf)} segments={placed} size={size} trackColor={theme.colors.border} />
+          <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} compact={compact} testID={testID} value={centreValue} valueColor={theme.colors.text} />
+        </View>
+      )}
+      <View role="list" style={styles.key} testID={`${testID}-legend`}>
+        {placed.map((segment, index) => {
+          const { datum } = segment;
+          const { percent, value } = legendParts(segment, formatValue);
+          const id = `${testID}-legend-${datum.key}`;
+          const marker = <SeriesSwatch color={colorOf(segment)} size={SWATCH_SIZE} squareRadius={SWATCH_RADIUS} style={datum.striped === true ? SeriesStyle.Hatched : SeriesStyle.Filled} testID={`${id}-marker`} />;
+          return <KeyRow compact={compact} divided={index > 0} key={datum.key} label={datum.label} marker={marker} muted={datum.value <= 0} note={datum.note} share={percent} testID={id} value={value} />;
+        })}
+        {facts.map((fact, index) => (
+          <KeyRow compact={compact} divided={index > 0 || !isEmpty} key={fact.key} label={fact.label} muted share={fact.share} testID={`${testID}-fact-${fact.key}`} value={fact.value} />
+        ))}
+      </View>
+    </View>
+  );
+};

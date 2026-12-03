@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.14.0
+
+- New `RingWithKey` (molecule): a ring with its total inside and one key beside it. Count and share sit in columns; `note` adds a line under a segment's label, `facts` adds rows after the segments, a `striped` segment's marker is hatched like its bars. `compact` draws a 104 px ring and one-line keys for a phone.
+- New `CompactStrip` (molecule): stacked columns without a key of their own, the table switch on the heading row, opt-in `plotHeight` (default 96 px).
+- `StackedColumns` opt-in `plotHeight` (default 140), `DonutRing` opt-in `size` (default 176), `DonutCentre` opt-in `compact`. Defaults unchanged.
+
 ## 1.13.2
 
 - `StackedColumnChart` day axis: the first and last group label are pinned (absolute, `left: 0` / `right: 0`) inside the label row, and their cell no longer forms their containing block, so the one-line label's `max-width: 100%` is the row width, not the column width; the label box is as wide as its text (`11-04` / `12-03` no longer clip, TEXT-FIT-1). The label row keeps one line height (18 px) when only edge labels exist (MODC-1 AC-DC-06).

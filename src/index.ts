@@ -9,3 +9,5 @@ export type { ChartTitleProps } from './internal/ChartTitle';
 export * from './ChartText';
 export * from './StackedColumnChart';
 export * from './StatusSeries';
+export * from './RingWithKey';
+export * from './CompactStrip';

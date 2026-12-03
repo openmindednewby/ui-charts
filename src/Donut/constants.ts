@@ -19,3 +19,6 @@ export const PALETTE_SHADE = '500';
 export const CENTRE_INSET = RING_STROKE + 6;
 export const CENTRE_VALUE_FONT_SIZE = 28;
 export const CENTRE_CAPTION_FONT_SIZE = 12;
+export const COMPACT_CENTRE_INSET = 17;
+export const COMPACT_CENTRE_VALUE_FONT_SIZE = 18;
+export const COMPACT_CENTRE_CAPTION_FONT_SIZE = 11;
