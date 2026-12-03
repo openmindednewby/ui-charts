@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.2
+
+- `StackedColumnChart` day axis: the first and last group label are pinned (absolute, `left: 0` / `right: 0`) inside the label row, and their cell no longer forms their containing block, so the one-line label's `max-width: 100%` is the row width, not the column width; the label box is as wide as its text (`11-04` / `12-03` no longer clip, TEXT-FIT-1). The label row keeps one line height (18 px) when only edge labels exist (MODC-1 AC-DC-06).
+
 ## 1.13.1
 
 - `StackedColumnChart` day axis: the first and last group label take a box as wide as their text, anchored at the plot left and right edge (reuses `axisTickAnchor`), so an edge label such as `11-04` no longer overflows its column-wide box (TEXT-FIT-1). Middle labels unchanged. Label cells and labels carry `<testID>-label-cell-<key>` / `<testID>-label-<key>` (MODC-1 stacked column edge labels).

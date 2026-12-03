@@ -72,21 +72,31 @@ describe('StackedColumnChart', () => {
     expect(texts).toEqual(['Pass 40', 'Review 10', 'Fail 10']);
   });
 
-  it('with day labels wider than their columns, gives the first and last label a box as wide as its text anchored at the plot edge', () => {
+  it('with day labels wider than their columns, pins the first and last label to the label row so the cell does not bound their width', () => {
     const days: ColumnGroup[] = ['11-04', '11-05', '12-03'].map((label) => ({ key: label, label, values: { pass: 1 } }));
     const container = render(days);
 
     const sizing = ['11-04', '11-05', '12-03'].map((key) => {
       const text = byId(container, `s-label-${key}`);
       const cell = byId(container, `s-label-cell-${key}`);
-      return [cell === null ? '' : getComputedStyle(cell).alignItems, text === null ? '' : getComputedStyle(text).flexShrink, text === null ? '' : getComputedStyle(text).textAlign];
+      const textStyle = text === null ? null : getComputedStyle(text);
+      return [cell === null ? '' : getComputedStyle(cell).position, textStyle?.position, textStyle?.left, textStyle?.right, textStyle?.textAlign];
     });
 
     expect(sizing).toEqual([
-      ['flex-start', '0', 'left'],
-      ['stretch', '', 'center'],
-      ['flex-end', '0', 'right'],
+      ['static', 'absolute', '0px', '', 'left'],
+      ['relative', 'relative', '', '', 'center'],
+      ['static', 'absolute', '', '0px', 'right'],
     ]);
+  });
+
+  it('with only edge labels, keeps the label row one line tall and the containing block for the pinned labels', () => {
+    const days: ColumnGroup[] = ['11-04', '12-03'].map((label) => ({ key: label, label, values: { pass: 1 } }));
+    const container = render(days);
+
+    const row = byId(container, 's-label-cell-11-04')?.parentElement;
+
+    expect([row === null || row === undefined ? '' : getComputedStyle(row).position, row === null || row === undefined ? '' : getComputedStyle(row).minHeight]).toEqual(['relative', '18px']);
   });
 
   it('with no groups, shows the empty text', () => {
