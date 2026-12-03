@@ -40,6 +40,7 @@ Peers: `react-native-svg >= 13`, `@dloizides/ui-feedback` (theme via `useUi`).
 | Molecule | `StackedBar` | one bar split into theme-coloured segments plus a legend |
 | Molecule | `Donut`, `DonutRing`, `DonutLegend` | ring plus legend table |
 | Molecule | `RingWithKey` | ring with its total inside and one key beside it, optional fact rows, `compact` for a phone |
+| Molecule | `SplitBars` | one bar per row split by the same series, one key, counts in columns or on a line (`compact`) |
 | Molecule | `CompactStrip` | short stacked columns with no key of their own, table switch on the heading row, `plotHeight` |
 | Organism | `ChartPanelGrid` | responsive grid of chart panels (panels are ui-layout `Section`) |
 

@@ -19,12 +19,13 @@ export interface DonutCentreProps {
   valueColor: string;
   captionColor: string;
   compact?: boolean;
+  inset?: number;
   testID: string;
 }
 
 /** The headline inside the ring: a large value with an optional caption below it. */
-export const DonutCentre = ({ value, caption, valueColor, captionColor, compact = false, testID }: DonutCentreProps): React.ReactElement => (
-  <View aria-hidden pointerEvents="none" style={[styles.centre, compact ? styles.compactCentre : null]} testID={`${testID}-centre`}>
+export const DonutCentre = ({ value, caption, valueColor, captionColor, compact = false, inset, testID }: DonutCentreProps): React.ReactElement => (
+  <View aria-hidden pointerEvents="none" style={[styles.centre, compact ? styles.compactCentre : null, inset === undefined ? null : { bottom: inset, left: inset, right: inset, top: inset }]} testID={`${testID}-centre`}>
     <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.value, compact ? styles.compactValue : null, { color: valueColor }]} testID={`${testID}-centre-value`}>
       {value}
     </Text>

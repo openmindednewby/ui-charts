@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0
+
+- New `SplitBars` (molecule): one bar per row, each split by the same series as parts of its own total, under one key with count columns; `compact` puts the counts on a line under the bar. A hatched series is hatched in the bar and the key.
+- `RingWithKey` opt-in `size` (ring px, columns kept, key centred on the ring) and `formatShare` (share text from the fraction); the share column is 48 px wide (was 44) so `100.0%` fits. `DonutCentre` opt-in `inset`.
+- Fix: a hatched part or marker whose key has a space or other character unsafe in `url(#...)` was painted black.
+
 ## 1.14.0
 
 - New `RingWithKey` (molecule): a ring with its total inside and one key beside it. Count and share sit in columns; `note` adds a line under a segment's label, `facts` adds rows after the segments, a `striped` segment's marker is hatched like its bars. `compact` draws a 104 px ring and one-line keys for a phone.

@@ -40,7 +40,7 @@ export interface CompactStripProps {
   testID?: string;
 }
 
-/** Short stacked columns with no key of their own, for a card that already shows one; the table switch sits on the heading row. */
+/** Short stacked columns for a card that already shows a key; the table switch is on the heading row. */
 export const CompactStrip = ({
   heading,
   groups,

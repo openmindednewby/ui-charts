@@ -79,6 +79,14 @@ describe('RingWithKey', () => {
     expect(shown).toEqual([seen, day]);
   });
 
+  it('with a size and a share format, keeps the columns and shows the formatted share', () => {
+    const container = render({ formatShare: (fraction) => `${(fraction * 100).toFixed(1)}%`, size: 88 });
+
+    const shown = [textOf(container, 'r-legend-ok-percent'), container.querySelector('svg')?.getAttribute('width')];
+
+    expect(shown).toEqual(['75.0%', '88']);
+  });
+
   it('with only zero values, shows the empty text in place of the ring and keeps the facts', () => {
     const container = render({ segments: [{ color: 'teal', key: 'ok', label: 'Ok', value: 0 }] });
 
