@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.1
+
+- `TrendLine` fix: a top band is reserved for value labels, so the peak label sits above its point inside the box instead of being clipped at the top (TEXT-FIT-1).
+
 ## 1.16.0
 
 - New `TrendLine` (molecule): a line over time with a soft area, optional peak (filled dot) and last-point (hollow dot) markers whose facts come from `peakText` / `lastText`, first and last axis labels that wrap, and value labels on points marked `showValue`. Width follows the container.
