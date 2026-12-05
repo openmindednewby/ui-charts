@@ -12,3 +12,4 @@ export * from './StatusSeries';
 export * from './RingWithKey';
 export * from './CompactStrip';
 export * from './SplitBars';
+export * from './TrendLine';
