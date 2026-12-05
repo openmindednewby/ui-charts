@@ -6,7 +6,7 @@ import type { LayoutChangeEvent } from 'react-native';
 import { useUi } from '@dloizides/ui-feedback';
 
 import { defaultFormatValue } from '../internal/labels';
-import { TrendPlot } from './components/TrendPlot';
+import { TrendPlot, VALUE_LABEL_SPACE } from './components/TrendPlot';
 import type { TrendPoint } from './types';
 import { trendGeometry } from './utils/trendGeometry';
 
@@ -44,7 +44,8 @@ export const TrendLine = ({ points, label, emptyText, peakText, lastText, format
   const { theme } = useUi();
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const values = useMemo(() => points.map((p) => p.value), [points]);
-  const geometry = useMemo(() => trendGeometry(values, { width, height, inset: INSET }), [values, width, height]);
+  const top = points.some((p) => p.showValue === true) ? Math.max(INSET, VALUE_LABEL_SPACE) : INSET;
+  const geometry = useMemo(() => trendGeometry(values, { width, height, inset: INSET, top }), [values, width, height, top]);
   const first = points[0];
   const last = points[points.length - 1];
   if (first === undefined || last === undefined) {

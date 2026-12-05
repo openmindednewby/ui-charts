@@ -13,6 +13,14 @@ describe('trendGeometry', () => {
     expect(geometry.area).toBe('M5.0 55.0 L55.0 5.0 L105.0 30.0 L105.0 55.0 L5.0 55.0 Z');
   });
 
+  it('with a top inset, puts the highest value at the top inset and keeps the floor at the bottom inset', () => {
+    const values = [0, 10];
+
+    const geometry = trendGeometry(values, { ...box, top: 18 });
+
+    expect(geometry.coords.map((c) => c.y)).toEqual([55, 18]);
+  });
+
   it('with all values zero, keeps every point on the floor', () => {
     const values = [0, 0];
 
