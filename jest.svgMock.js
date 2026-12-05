@@ -8,4 +8,4 @@ const tag = (name) => (props) => {
   return createElement(name, rest, props.children);
 };
 
-module.exports = { Circle: tag('circle'), Defs: tag('defs'), G: tag('g'), Line: tag('line'), Pattern: tag('pattern'), Rect: tag('rect'), Svg: tag('svg') };
+module.exports = { Circle: tag('circle'), Defs: tag('defs'), G: tag('g'), Line: tag('line'), Path: tag('path'), Pattern: tag('pattern'), Rect: tag('rect'), Svg: tag('svg'), Text: tag('text') };

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.16.0
+
+- New `TrendLine` (molecule): a line over time with a soft area, optional peak (filled dot) and last-point (hollow dot) markers whose facts come from `peakText` / `lastText`, first and last axis labels that wrap, and value labels on points marked `showValue`. Width follows the container.
+
 ## 1.15.0
 
 - New `SplitBars` (molecule): one bar per row, each split by the same series as parts of its own total, under one key with count columns; `compact` puts the counts on a line under the bar. A hatched series is hatched in the bar and the key.
