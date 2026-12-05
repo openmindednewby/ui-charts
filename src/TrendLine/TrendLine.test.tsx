@@ -62,6 +62,18 @@ describe('TrendLine', () => {
     expect(byId(container, 't-value-d1')).toBeNull();
   });
 
+  it('with the peak value labelled, keeps the label inside the box and fully above the peak dot', () => {
+    const container = render({ peakText: (p) => `Peak ${p.value}` });
+
+    const label = byId(container, 't-value-d2');
+    const dot = byId(container, 't-peak');
+    const baseline = Number(label?.getAttribute('y'));
+    const fontSize = Number(label?.getAttribute('fontSize'));
+    const dotTop = Number(dot?.getAttribute('cy')) - Number(dot?.getAttribute('r'));
+    expect(baseline - fontSize).toBeGreaterThanOrEqual(0);
+    expect(baseline).toBeLessThan(dotTop);
+  });
+
   it('with no points, shows the empty text', () => {
     const container = render({ points: [] });
 

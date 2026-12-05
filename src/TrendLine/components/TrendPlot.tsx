@@ -10,6 +10,8 @@ const DOT_RADIUS = 3.5;
 const VALUE_FONT = 11;
 const VALUE_LIFT = 7;
 
+export const VALUE_LABEL_SPACE = VALUE_FONT + VALUE_LIFT;
+
 export interface TrendPlotProps {
   points: readonly TrendPoint[];
   geometry: TrendGeometry;

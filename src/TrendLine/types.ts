@@ -14,6 +14,7 @@ export interface TrendBox {
   width: number;
   height: number;
   inset: number;
+  top?: number;
 }
 
 export interface TrendGeometry {
