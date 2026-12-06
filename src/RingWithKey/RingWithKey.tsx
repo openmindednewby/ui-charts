@@ -43,6 +43,7 @@ export interface RingWithKeyProps {
   palette?: readonly string[];
   formatShare?: (fraction: number) => string;
   compact?: boolean;
+  showKey?: boolean;
   size?: number;
   testID?: string;
 }
@@ -59,6 +60,7 @@ export const RingWithKey = ({
   palette,
   formatShare = percentLabel,
   compact = false,
+  showKey = true,
   size: ringSize,
   testID = 'ring-with-key',
 }: RingWithKeyProps): React.ReactElement => {
@@ -81,6 +83,7 @@ export const RingWithKey = ({
           <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} compact={isSmall} inset={inset} testID={testID} value={centreValue} valueColor={theme.colors.text} />
         </View>
       )}
+      {showKey ? (
       <View role="list" style={[styles.key, ringSize === undefined ? null : styles.centredKey]} testID={`${testID}-legend`}>
         {placed.map((segment, index) => {
           const { datum } = segment;
@@ -93,6 +96,7 @@ export const RingWithKey = ({
           <KeyRow compact={compact} dense={isDense} divided={index > 0 || !isEmpty} key={fact.key} label={fact.label} muted share={fact.share} testID={`${testID}-fact-${fact.key}`} value={fact.value} />
         ))}
       </View>
+      ) : null}
     </View>
   );
 };

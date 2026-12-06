@@ -94,4 +94,11 @@ describe('RingWithKey', () => {
 
     expect(shown).toEqual(['Nothing yet', undefined, 'Last day458']);
   });
+  it('with showKey false, keeps the ring and its centre and drops the key', () => {
+    const container = render({ showKey: false });
+
+    const shown = [textOf(container, 'r-centre-value'), container.querySelector('[data-testid="r-legend"]')];
+
+    expect(shown).toEqual(['2,000', null]);
+  });
 });
