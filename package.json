@@ -69,7 +69,7 @@
         "version": "npm run build"
     },
     "peerDependencies": {
-        "@dloizides/ui-feedback": ">=1.1.0",
+        "@dloizides/ui-feedback": ">=1.29.0",
         "react": ">=18.0.0",
         "react-dom": ">=18.0.0",
         "react-native": ">=0.74.0",
@@ -81,7 +81,7 @@
         }
     },
     "devDependencies": {
-        "@dloizides/ui-feedback": "^1.22.0",
+        "@dloizides/ui-feedback": "^1.34.0",
         "@testing-library/jest-dom": "^6.6.3",
         "@types/jest": "^29.5.0",
         "@types/node": "^20.19.32",

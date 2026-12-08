@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.18.0
+- New `ChartSkeleton` (atom): a chart while its data loads. It grows to share a row (flex-basis 0, flex-grow 1, align-self stretch, min-width 0) so it never collapses to width 0, holds `minHeight` (the loaded chart height) and shows title, plot (`plotHeight`, default 200) and caption shimmer bars from `SkeletonLines`; `fill={false}` keeps its own width; `lines` overrides the bars. `chartSkeletonLines(plotHeight)` exported. Peer `@dloizides/ui-feedback` raised to `>=1.29.0` (SkeletonLines).
+
 ## 1.16.1
 
 - `TrendLine` fix: a top band is reserved for value labels, so the peak label sits above its point inside the box instead of being clipped at the top (TEXT-FIT-1).
