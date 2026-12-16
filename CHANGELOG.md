@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.19.0
+
+- `ColumnGroup` opt-in `rowLabel`: the group's name in the table view and the accessible summary, so an axis that labels only its edge columns still names every table row. Omitted keeps `label`.
+- The table switch has rounded corners: 6 px, the shared button default; opt-in `toggle.radius` matches an app's own button radius. It was square.
+- New showcase story `CompactStripShowcase`.
+
 ## 1.18.0
 - New `ChartSkeleton` (atom): a chart while its data loads. It grows to share a row (flex-basis 0, flex-grow 1, align-self stretch, min-width 0) so it never collapses to width 0, holds `minHeight` (the loaded chart height) and shows title, plot (`plotHeight`, default 200) and caption shimmer bars from `SkeletonLines`; `fill={false}` keeps its own width; `lines` overrides the bars. `chartSkeletonLines(plotHeight)` exported. Peer `@dloizides/ui-feedback` raised to `>=1.29.0` (SkeletonLines).
 

@@ -10,6 +10,7 @@ export const LEGEND_KEY_GAP = 6;
 export const GROUPED_FONT_SIZE = 13;
 export const MIN_HIT_SIZE = 44;
 export const TOGGLE_PADDING = 12;
+export const TOGGLE_RADIUS = 6;
 export const TABLE_ROW_PADDING = 8;
 export const GROUPED_GAP = 12;
 export const FULL_PERCENT = 100;

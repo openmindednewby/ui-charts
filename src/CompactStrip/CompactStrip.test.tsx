@@ -62,4 +62,31 @@ describe('CompactStrip', () => {
 
     expect(legend).toBeNull();
   });
+
+  it('with row labels, names every table row and keeps the short labels under the columns', () => {
+    const named = [{ ...groups[0], label: '', rowLabel: '12-01' }, { ...groups[1], rowLabel: '12-02' }];
+    const container = render({ groups: named });
+    const axis = named.map(({ key }) => byId(container, `c-label-${key}`)?.textContent);
+
+    act(() => byId(container, 'c-toggle')?.click());
+
+    expect(axis).toEqual(['', '2']);
+    expect(named.map(({ key }) => byId(container, `c-row-${key}`)?.firstElementChild?.textContent)).toEqual(['12-01', '12-02']);
+  });
+
+  it('with no row labels, names the table rows by the column labels', () => {
+    const container = render();
+
+    act(() => byId(container, 'c-toggle')?.click());
+
+    expect(byId(container, 'c-row-d1')?.firstElementChild?.textContent).toBe('1');
+  });
+
+  it.each([[undefined, '6px'], [8, '8px']])('with toggle radius %s, rounds the table switch by %s', (radius, expected) => {
+    const container = render({ toggle: { hint: 'Switches', radius, showChart: 'Show chart', showTable: 'Show table' } });
+
+    const toggle = byId(container, 'c-toggle');
+
+    expect(getComputedStyle(toggle as HTMLElement).borderTopLeftRadius).toBe(expected);
+  });
 });

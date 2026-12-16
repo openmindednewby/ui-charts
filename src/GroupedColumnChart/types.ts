@@ -11,6 +11,8 @@ export interface ColumnSeries {
 export interface ColumnGroup {
   key: string;
   label: string;
+  /** The group's name in the table and the accessible summary; omitted uses `label`. */
+  rowLabel?: string;
   values: Readonly<Record<string, number | undefined>>;
 }
 
@@ -22,6 +24,8 @@ export interface TableToggleLabels {
   showTable: string;
   showChart: string;
   hint: string;
+  /** Corner radius of the switch in px; omitted uses the shared button radius. */
+  radius?: number;
 }
 
 export interface ResolvedSeries {

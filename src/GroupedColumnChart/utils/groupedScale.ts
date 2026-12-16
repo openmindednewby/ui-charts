@@ -39,6 +39,11 @@ export function resolveSeries(
   }));
 }
 
+/** The group's full name: its row label, or its column label when it has none. */
+export function groupName({ label, rowLabel }: ColumnGroup): string {
+  return rowLabel ?? label;
+}
+
 /** The accessible summary: the chart label, then per group its label and every series value. */
 export function groupedSummary(
   label: string,
@@ -48,7 +53,7 @@ export function groupedSummary(
 ): string {
   const lines = groups.map((group) => {
     const parts = series.map((one) => [one.label, formatValue(groupValue(group, one.key), one)].join(PART_SEPARATOR));
-    return `${group.label}${LABEL_SEPARATOR}${parts.join(SUMMARY_SEPARATOR)}`;
+    return `${groupName(group)}${LABEL_SEPARATOR}${parts.join(SUMMARY_SEPARATOR)}`;
   });
   return [label, ...lines].join(GROUP_SEPARATOR);
 }

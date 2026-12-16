@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { GROUPED_FONT_SIZE, OUTLINE_WIDTH, TABLE_ROW_PADDING } from '../constants';
 import type { ColumnGroup, GroupedValueFormatter, ResolvedSeries } from '../types';
-import { groupValue } from '../utils/groupedScale';
+import { groupName, groupValue } from '../utils/groupedScale';
 import { useChartText } from '../../ChartText';
 
 const styles = StyleSheet.create({
@@ -41,7 +41,7 @@ export const GroupedTable = ({ groups, series, formatValue, textColor, borderCol
       {groups.map((group) => (
         <View key={group.key} role="row" style={row} testID={`${testID}-row-${group.key}`}>
           <Text numberOfLines={1} role="rowheader" style={[cell, styles.lead]}>
-            {group.label}
+            {groupName(group)}
           </Text>
           {series.map((one) => (
             <Text key={one.series.key} numberOfLines={1} role="cell" style={cell}>

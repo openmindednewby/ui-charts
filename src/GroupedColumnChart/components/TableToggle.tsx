@@ -3,7 +3,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { ChartView } from '../ChartView';
-import { GROUPED_FONT_SIZE, MIN_HIT_SIZE, OUTLINE_WIDTH, TOGGLE_PADDING } from '../constants';
+import { GROUPED_FONT_SIZE, MIN_HIT_SIZE, OUTLINE_WIDTH, TOGGLE_PADDING, TOGGLE_RADIUS } from '../constants';
 import type { TableToggleLabels } from '../types';
 
 const styles = StyleSheet.create({
@@ -37,7 +37,7 @@ export const TableToggle = ({ view, labels, onToggle, textColor, borderColor, te
       accessibilityLabel={text}
       accessibilityRole="button"
       onPress={onToggle}
-      style={[styles.button, { borderColor }]}
+      style={[styles.button, { borderColor, borderRadius: labels.radius ?? TOGGLE_RADIUS }]}
       testID={`${testID}-toggle`}
     >
       <Text style={[styles.text, { color: textColor }]}>{text}</Text>
