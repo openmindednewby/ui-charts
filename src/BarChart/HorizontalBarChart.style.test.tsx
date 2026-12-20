@@ -84,4 +84,15 @@ describe('HorizontalBarChart style props', () => {
 
     expect(label.style.width).toBe('');
   });
+  it('with a labelLineHeight of 17, sets the row label line height to 17 px', () => {
+    const { label } = parts(renderChart({ labelLineHeight: 17 }));
+
+    expect(label.style.lineHeight).toBe('17px');
+  });
+
+  it('without labelLineHeight, sets no inline line height on the row label', () => {
+    const { label } = parts(renderChart({}));
+
+    expect(label.style.lineHeight).toBe('');
+  });
 });

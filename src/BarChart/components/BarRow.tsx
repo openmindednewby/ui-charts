@@ -47,6 +47,8 @@ export interface BarRowProps {
   barRadius?: number;
   /** Label font size in px. Default 13. */
   labelFontSize?: number;
+  /** Label line height in px. Default: the platform line height. */
+  labelLineHeight?: number;
   /** Value font size in px. Default 13. */
   valueFontSize?: number;
   /** Fixed label column width in px; the track flexes. Default 96. */
@@ -70,13 +72,14 @@ export const BarRow = ({
   valueGap,
   barRadius = thickness / 2,
   labelFontSize,
+  labelLineHeight,
   valueFontSize,
   labelWidth,
 }: BarRowProps): React.ReactElement => {
   const { numeral } = useChartText();
   return (
   <View role="listitem" style={[styles.row, valueGap === undefined ? undefined : { gap: valueGap }]} testID={testID}>
-    <Text style={[styles.label, trackWidth === undefined ? undefined : { flexGrow: 1, width: 'auto' }, labelWidth === undefined ? undefined : { flexGrow: 0, width: labelWidth }, labelFontSize === undefined ? undefined : { fontSize: labelFontSize }, { color: textColor }]}>
+    <Text style={[styles.label, trackWidth === undefined ? undefined : { flexGrow: 1, width: 'auto' }, labelWidth === undefined ? undefined : { flexGrow: 0, width: labelWidth }, labelFontSize === undefined ? undefined : { fontSize: labelFontSize }, labelLineHeight === undefined ? undefined : { lineHeight: labelLineHeight }, { color: textColor }]}>
       {label}
     </Text>
     <View aria-hidden style={[styles.track, trackWidth === undefined ? undefined : { flexGrow: 0, width: trackWidth }, { backgroundColor: trackColor, borderRadius: barRadius, height: thickness }]}>

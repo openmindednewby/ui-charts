@@ -41,6 +41,8 @@ export interface HorizontalBarChartProps {
   barRadius?: number;
   /** Label font size in px. Default 13. */
   labelFontSize?: number;
+  /** Label line height in px. Default: the platform line height. */
+  labelLineHeight?: number;
   /** Value font size in px. Default 13. */
   valueFontSize?: number;
   /** Fixed label column width in px; the track flexes. Default 96. */
@@ -68,6 +70,7 @@ export const HorizontalBarChart = ({
   valueGap,
   barRadius,
   labelFontSize,
+  labelLineHeight,
   valueFontSize,
   labelWidth,
   testID = 'horizontal-bar-chart',
@@ -85,6 +88,7 @@ export const HorizontalBarChart = ({
             key={item.key}
             label={item.label}
             labelFontSize={labelFontSize}
+            labelLineHeight={labelLineHeight}
             labelWidth={labelWidth}
             mutedColor={theme.colors.textSecondary}
             shareText={item.shareText}

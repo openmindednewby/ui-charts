@@ -20,13 +20,15 @@ export interface DonutCentreProps {
   captionColor: string;
   compact?: boolean;
   inset?: number;
+  /** Value line height in px. Default: the platform line height for the value font. */
+  valueLineHeight?: number;
   testID: string;
 }
 
 /** The headline inside the ring: a large value with an optional caption below it. */
-export const DonutCentre = ({ value, caption, valueColor, captionColor, compact = false, inset, testID }: DonutCentreProps): React.ReactElement => (
+export const DonutCentre = ({ value, caption, valueColor, captionColor, compact = false, inset, valueLineHeight, testID }: DonutCentreProps): React.ReactElement => (
   <View aria-hidden pointerEvents="none" style={[styles.centre, compact ? styles.compactCentre : null, inset === undefined ? null : { bottom: inset, left: inset, right: inset, top: inset }]} testID={`${testID}-centre`}>
-    <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.value, compact ? styles.compactValue : null, { color: valueColor }]} testID={`${testID}-centre-value`}>
+    <Text adjustsFontSizeToFit numberOfLines={1} style={[styles.value, compact ? styles.compactValue : null, valueLineHeight === undefined ? null : { lineHeight: valueLineHeight }, { color: valueColor }]} testID={`${testID}-centre-value`}>
       {value}
     </Text>
     {caption === undefined ? null : (

@@ -32,6 +32,8 @@ export interface DonutProps {
   hideLabel?: boolean;
   centreValue?: string;
   centreCaption?: string;
+  /** Centre value line height in px. Default: the platform line height. */
+  centreValueLineHeight?: number;
   testID?: string;
 }
 
@@ -45,6 +47,7 @@ export const Donut = ({
   hideLabel = false,
   centreValue,
   centreCaption,
+  centreValueLineHeight,
   testID = 'donut',
 }: DonutProps): React.ReactElement => {
   const { theme } = useUi();
@@ -69,7 +72,7 @@ export const Donut = ({
           <View style={styles.ring}>
             <DonutRing colors={colors} segments={placed} trackColor={theme.colors.border} />
             {centreValue === undefined ? null : (
-              <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} testID={testID} value={centreValue} valueColor={theme.colors.text} />
+              <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} testID={testID} value={centreValue} valueColor={theme.colors.text} valueLineHeight={centreValueLineHeight} />
             )}
           </View>
           <DonutLegend colors={colors} formatValue={formatValue} segments={placed} testID={testID} textColor={theme.colors.text} />

@@ -38,6 +38,8 @@ export interface RingWithKeyProps {
   emptyText: string;
   centreValue: string;
   centreCaption?: string;
+  /** Centre value line height in px. Default: the platform line height. */
+  centreValueLineHeight?: number;
   facts?: readonly RingFact[];
   formatValue?: DonutValueFormatter;
   palette?: readonly string[];
@@ -55,6 +57,7 @@ export const RingWithKey = ({
   emptyText,
   centreValue,
   centreCaption,
+  centreValueLineHeight,
   facts = [],
   formatValue = defaultFormatValue,
   palette,
@@ -80,7 +83,7 @@ export const RingWithKey = ({
       ) : (
         <View aria-label={donutSummary(label, placed, formatValue)} role="figure" style={[styles.dial, { height: size, width: size }]}>
           <DonutRing colors={placed.map(colorOf)} segments={placed} size={size} trackColor={theme.colors.border} />
-          <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} compact={isSmall} inset={inset} testID={testID} value={centreValue} valueColor={theme.colors.text} />
+          <DonutCentre caption={centreCaption} captionColor={theme.colors.textSecondary} compact={isSmall} inset={inset} testID={testID} value={centreValue} valueColor={theme.colors.text} valueLineHeight={centreValueLineHeight} />
         </View>
       )}
       {showKey ? (
