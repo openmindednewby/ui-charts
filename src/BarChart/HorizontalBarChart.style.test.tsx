@@ -90,18 +90,6 @@ describe('HorizontalBarChart style props', () => {
     expect(label.style.lineHeight).toBe('17px');
   });
 
-  it('with a valueLineHeight of 17, sets the row value line height to 17 px', () => {
-    const { value } = parts(renderChart({ showShare: true, valueLineHeight: 17 }));
-
-    expect(value.style.lineHeight).toBe('17px');
-  });
-
-  it('without valueLineHeight, sets no inline line height on the row value', () => {
-    const { value } = parts(renderChart({}));
-
-    expect(value.style.lineHeight).toBe('');
-  });
-
   it('without labelLineHeight, sets no inline line height on the row label', () => {
     const { label } = parts(renderChart({}));
 

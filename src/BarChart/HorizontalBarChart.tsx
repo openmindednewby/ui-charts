@@ -45,8 +45,6 @@ export interface HorizontalBarChartProps {
   labelLineHeight?: number;
   /** Value font size in px. Default 13. */
   valueFontSize?: number;
-  /** Value line height in px. Default: the platform line height, which can grow when a bold count and its share are drawn in two web font weights. */
-  valueLineHeight?: number;
   /** Fixed label column width in px; the track flexes. Default 96. */
   labelWidth?: number;
   testID?: string;
@@ -74,7 +72,6 @@ export const HorizontalBarChart = ({
   labelFontSize,
   labelLineHeight,
   valueFontSize,
-  valueLineHeight,
   labelWidth,
   testID = 'horizontal-bar-chart',
 }: HorizontalBarChartProps): React.ReactElement => {
@@ -102,7 +99,6 @@ export const HorizontalBarChart = ({
             trackWidth={trackWidth}
             valueGap={valueGap}
             valueFontSize={valueFontSize}
-            valueLineHeight={valueLineHeight}
             valueText={item.valueText}
             valueWidth={valueWidth}
           />
