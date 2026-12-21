@@ -26,6 +26,8 @@ export interface TableToggleLabels {
   hint: string;
   /** Corner radius of the switch in px; omitted uses the shared button radius. */
   radius?: number;
+  /** Fill of the switch while the pointer is over it; omitted draws no hover fill. */
+  hoverColor?: string;
 }
 
 export interface ResolvedSeries {

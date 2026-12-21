@@ -18,7 +18,7 @@ export interface CompactStripShowcaseProps {
   theme: UiTheme;
 }
 
-/** Showcase story: ten days with only the edge days on the axis; the table names every day. */
+/** Showcase story: ten days with only the edge days on the axis; the table names every day, and the switch fills under the pointer. */
 export const CompactStripShowcase = ({ theme }: CompactStripShowcaseProps): React.ReactElement => (
   <UiProvider t={(key) => key} theme={theme}>
     <CompactStrip
@@ -28,7 +28,7 @@ export const CompactStripShowcase = ({ theme }: CompactStripShowcaseProps): Reac
       label="showcase.compactStrip.label"
       series={[{ key: 'done', label: 'Done' }, { key: 'open', label: 'Open' }]}
       testID="compact-strip-showcase"
-      toggle={{ hint: 'showcase.compactStrip.hint', showChart: 'showcase.compactStrip.showChart', showTable: 'showcase.compactStrip.showTable' }}
+      toggle={{ hint: 'showcase.compactStrip.hint', hoverColor: theme.colors.background, showChart: 'showcase.compactStrip.showChart', showTable: 'showcase.compactStrip.showTable' }}
     />
   </UiProvider>
 );

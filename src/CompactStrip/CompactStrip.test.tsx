@@ -82,6 +82,16 @@ describe('CompactStrip', () => {
     expect(byId(container, 'c-row-d1')?.firstElementChild?.textContent).toBe('1');
   });
 
+  it.each([['rgb(1, 2, 3)', 'rgb(1, 2, 3)'], [undefined, '']])('with toggle hoverColor %s, fills the table switch with "%s" only under the pointer', (hoverColor, expected) => {
+    const container = render({ toggle: { hint: 'Switches', hoverColor, showChart: 'Show chart', showTable: 'Show table' } });
+    const toggle = byId(container, 'c-toggle') as HTMLElement;
+    const atRest = toggle.style.backgroundColor;
+
+    act(() => { toggle.dispatchEvent(new MouseEvent('mouseenter')); });
+
+    expect([atRest, toggle.style.backgroundColor]).toEqual(['', expected]);
+  });
+
   it.each([[undefined, '6px'], [8, '8px']])('with toggle radius %s, rounds the table switch by %s', (radius, expected) => {
     const container = render({ toggle: { hint: 'Switches', radius, showChart: 'Show chart', showTable: 'Show table' } });
 

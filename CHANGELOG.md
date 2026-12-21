@@ -2,7 +2,7 @@
 
 ## 1.21.0
 
-- `HorizontalBarChart` opt-in `valueLineHeight`: the row value's line height in px. Without it a row with `showShare` can grow taller than its label on Linux, where a bold count and a regular share in two web font weights make one 22 px line. Omitted keeps the platform line height. Story `BarLabelLineHeight.showcase.tsx`.
+- The table switch takes an opt-in `toggle.hoverColor`, its fill while the pointer is over it. Omitted draws no hover fill, as before. Story `CompactStrip.showcase.tsx`.
 
 ## 1.19.0
 
