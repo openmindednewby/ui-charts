@@ -51,6 +51,8 @@ export interface BarRowProps {
   labelLineHeight?: number;
   /** Value font size in px. Default 13. */
   valueFontSize?: number;
+  /** Value line height in px. Default: the platform line height. */
+  valueLineHeight?: number;
   /** Fixed label column width in px; the track flexes. Default 96. */
   labelWidth?: number;
 }
@@ -74,6 +76,7 @@ export const BarRow = ({
   labelFontSize,
   labelLineHeight,
   valueFontSize,
+  valueLineHeight,
   labelWidth,
 }: BarRowProps): React.ReactElement => {
   const { numeral } = useChartText();
@@ -85,7 +88,7 @@ export const BarRow = ({
     <View aria-hidden style={[styles.track, trackWidth === undefined ? undefined : { flexGrow: 0, width: trackWidth }, { backgroundColor: trackColor, borderRadius: barRadius, height: thickness }]}>
       <View style={[styles.fill, { backgroundColor: color, borderRadius: barRadius, height: thickness, width: `${fraction * FULL_PERCENT}%` }]} />
     </View>
-    <Text style={[styles.value, numeral, { color: textColor }, shareText === undefined ? undefined : styles.valueStrong, valueWidth === undefined ? undefined : { width: valueWidth }, valueFontSize === undefined ? undefined : { fontSize: valueFontSize }]} testID={`${testID}-value`}>
+    <Text style={[styles.value, numeral, { color: textColor }, shareText === undefined ? undefined : styles.valueStrong, valueWidth === undefined ? undefined : { width: valueWidth }, valueFontSize === undefined ? undefined : { fontSize: valueFontSize }, valueLineHeight === undefined ? undefined : { lineHeight: valueLineHeight }]} testID={`${testID}-value`}>
       {valueText}
       {shareText === undefined ? null : (
         <Text style={[styles.share, { color: mutedColor }]} testID={`${testID}-share`}>

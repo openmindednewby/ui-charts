@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.0
+
+- `HorizontalBarChart` opt-in `valueLineHeight`: the row value's line height in px. Without it a row with `showShare` can grow taller than its label on Linux, where a bold count and a regular share in two web font weights make one 22 px line. Omitted keeps the platform line height. Story `BarLabelLineHeight.showcase.tsx`.
+
 ## 1.19.0
 
 - `ColumnGroup` opt-in `rowLabel`: the group's name in the table view and the accessible summary, so an axis that labels only its edge columns still names every table row. Omitted keeps `label`.
