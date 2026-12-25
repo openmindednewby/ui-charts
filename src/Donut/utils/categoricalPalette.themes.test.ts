@@ -5,22 +5,22 @@ import { cvdViews, hexToLinearRgb, linearRgbToOklab, oklabDistance } from './okl
 
 const MIN_COLOURS = 11;
 
-const FINREG_NAVY = { '300': '#427dca', '500': '#123159', '600': '#0e2747', '700': '#0c1e34' };
-const FINREG_TEAL = { '300': '#94e1d3', '500': '#41d9bd', '600': '#26bca0', '700': '#1f8a76' };
+const NAVY_SCALE = { '300': '#427dca', '500': '#123159', '600': '#0e2747', '700': '#0c1e34' };
+const TEAL_SCALE = { '300': '#94e1d3', '500': '#41d9bd', '600': '#26bca0', '700': '#1f8a76' };
 const WARNING = { '300': '#f3c268', '500': '#ee9b00', '600': '#be7c00', '700': '#8b5c04' };
 
-const FINREG_LIGHT = {
-  palette: { primary: FINREG_NAVY, secondary: FINREG_NAVY, accent: FINREG_NAVY },
+const NAVY_LIGHT = {
+  palette: { primary: NAVY_SCALE, secondary: NAVY_SCALE, accent: NAVY_SCALE },
   semantic: {
     success: { '300': '#38dbb9', '500': '#0b6b57', '600': '#095646', '700': '#083f33' },
     warning: WARNING,
     error: { '300': '#df7068', '500': '#b42318', '600': '#901c13', '700': '#6a1711' },
-    info: FINREG_NAVY,
+    info: NAVY_SCALE,
   },
 };
 
-const FINREG_DARK = {
-  palette: { primary: FINREG_TEAL, secondary: FINREG_TEAL, accent: FINREG_TEAL },
+const TEAL_DARK = {
+  palette: { primary: TEAL_SCALE, secondary: TEAL_SCALE, accent: TEAL_SCALE },
   semantic: {
     error: { '300': '#df7068', '500': '#b42318', '600': '#FFB4AB', '700': '#FFB4AB' },
     info: { '300': '#427dca', '500': '#41D9BD', '600': '#41D9BD', '700': '#41D9BD' },
@@ -44,8 +44,8 @@ const DEFAULT_LIGHT = {
 };
 
 const THEMES = [
-  ['FinReg light', FINREG_LIGHT],
-  ['FinReg dark', FINREG_DARK],
+  ['navy light', NAVY_LIGHT],
+  ['teal dark', TEAL_DARK],
   ['default light', DEFAULT_LIGHT],
 ] as const;
 
@@ -99,12 +99,12 @@ describe('categoricalPalette with real theme tokens', () => {
     expect(second).toEqual(first);
   });
 
-  it('with the FinReg light theme, keeps only one of the near-identical dark navies', () => {
-    const darkNavies = [FINREG_NAVY['500'], FINREG_NAVY['600'], FINREG_NAVY['700']];
+  it('with the navy light theme, keeps only one of the near-identical dark navies', () => {
+    const darkNavies = [NAVY_SCALE['500'], NAVY_SCALE['600'], NAVY_SCALE['700']];
 
-    const palette = categoricalPalette(FINREG_LIGHT);
+    const palette = categoricalPalette(NAVY_LIGHT);
 
-    expect(palette.filter((color) => darkNavies.includes(color))).toEqual([FINREG_NAVY['700']]);
+    expect(palette.filter((color) => darkNavies.includes(color))).toEqual([NAVY_SCALE['700']]);
   });
 
   it('with the default light theme, starts with the dark primary step', () => {
