@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0
+
+- New `SegmentMeter` (molecule): a row of segments that fills its container, each open, striped, part filled or solid, with relative widths and a short label that is left out when it does not fit. One accessible label for the whole row; colour from the theme primary or `color`. Story `SegmentMeter.showcase.tsx`.
+
 ## 1.21.0
 
 - The table switch takes an opt-in `toggle.hoverColor`, its fill while the pointer is over it. Omitted draws no hover fill, as before. Story `CompactStrip.showcase.tsx`.

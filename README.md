@@ -42,6 +42,7 @@ Peers: `react-native-svg >= 13`, `@dloizides/ui-feedback` (theme via `useUi`).
 | Molecule | `RingWithKey` | ring with its total inside and one key beside it, optional fact rows, `compact` for a phone |
 | Molecule | `SplitBars` | one bar per row split by the same series, one key, counts in columns or on a line (`compact`) |
 | Molecule | `CompactStrip` | short stacked columns with no key of their own, table switch on the heading row, `plotHeight` |
+| Molecule | `SegmentMeter` | a row of segments, one per period, each open, striped, part filled (`share`, 0 to 1, half when omitted) or solid (`SegmentFill`); `weight` sets relative width; `label` is the one accessible summary; a segment label with no room is left out |
 | Organism | `ChartPanelGrid` | responsive grid of chart panels (panels are ui-layout `Section`) |
 
 Helpers: `scaleBars`, `barSummary` (bars), `panelGridColumns`, `panelWidth` (grid columns by width), `defaultFormatValue` (shared by every chart), `toDonutSegments`, `legendLine`, `percentLabel`, `donutSummary`, `segmentColor`, `categoricalPalette`.

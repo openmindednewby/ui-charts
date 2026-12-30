@@ -14,3 +14,4 @@ export * from './CompactStrip';
 export * from './SplitBars';
 export * from './TrendLine';
 export * from './ChartSkeleton';
+export * from './SegmentMeter';
