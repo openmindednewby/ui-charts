@@ -1,0 +1,9 @@
+export const BOX_HEIGHT = 16;
+export const BOX_BORDER = 1.5;
+export const BOX_RADIUS = 3;
+export const SEGMENT_GAP = 3;
+export const SEGMENT_MIN_WIDTH = 4;
+export const LABEL_FONT_SIZE = 12;
+export const LABEL_LINE_HEIGHT = 18;
+export const DEFAULT_SHARE = 0.5;
+export const PRIMARY_SHADE = '500';
